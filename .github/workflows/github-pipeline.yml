@@ -21,7 +21,7 @@ jobs:
       - name: Build the project
         run: dotnet build --configuration Release --no-restore
       - name: Test the project
-        run: dotnet test --no-build --verbosity normal
+        run: dotnet test --configuration Release --no-build --verbosity normal
       - name: Pack the project
         run: dotnet pack ./OnaxTools/OnaxTools.csproj --configuration Release --no-build -o ./nupkg
       - name: Push to NuGet
