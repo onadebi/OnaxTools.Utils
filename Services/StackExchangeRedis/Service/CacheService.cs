@@ -16,14 +16,14 @@ namespace OnaxTools.Services.StackExchangeRedis.Service
         }
         public async Task<T> GetData<T>(string key)
         {
-            var result = await _db.StringGetAsync($"{_appKey}:{key}");
-            return result.HasValue ? JsonSerializer.Deserialize<T>(result) : default;
+            RedisValue result = await _db.StringGetAsync($"{_appKey}:{key}");
+            return result.HasValue ? JsonSerializer.Deserialize<T>(result.ToString()) : default;
         }
 
         public async Task<T> GetSessionData<T>(string key)
         {
-            var result = await _db.StringGetAsync($"{_appKey}Session:{key}");
-            return result.HasValue ? JsonSerializer.Deserialize<T>(result) : default;
+            RedisValue result = await _db.StringGetAsync($"{_appKey}Session:{key}");
+            return result.HasValue ? JsonSerializer.Deserialize<T>(result.ToString()) : default;
         }
         public async Task<bool> SetSessionData<T>(string key, T value, int ttl)
         {
