@@ -1,4 +1,6 @@
-﻿namespace OnaxTools.Tests;
+﻿using Xunit;
+
+namespace OnaxTools.Tests;
 
 public class UnitTest1
 {

@@ -23,8 +23,8 @@ jobs:
       - name: Test the project
         run: dotnet test --no-build --verbosity normal
       - name: Pack the project
-        run: dotnet pack --configuration Release --no-build -o ./nupkg
+        run: dotnet pack ./OnaxTools/OnaxTools.csproj --configuration Release --no-build -o ./nupkg
       - name: Push to NuGet
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: dotnet nuget push ./nupkg/*.nupkg --api-key $NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ./nupkg/OnaxTools.Utils.*.nupkg --api-key $NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
