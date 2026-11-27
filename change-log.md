@@ -1,3 +1,7 @@
+>#### Version 2.2.6
+This update addresses the vulnerability [.NET Denial of Service Vulnerability](https://github.com/advisories/GHSA-846f-f764-76mx) in dependent package `System.Security.Cryptography.Pkcs` of `EFCore.BulkExtensions`
+
+
 >#### Version 2.2.5
 This change is a minor update to accomodate for tenant Organizations in `OnaxTools.Dto.Identity.AppUserIdentity`.<br/>
 This change facilitates the handling of tenant organizations within the `AppUserIdentity` class, allowing for better management and organization of user identities in a multi-tenant environment.<br/>
